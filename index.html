@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook ID Access Portal</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+        .card {
+            background: rgba(30, 30, 50, 0.9);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            border: 1px solid rgba(24, 119, 242, 0.2);
+            text-align: center;
+        }
+        .header { color: #1877f2; font-size: 1.8rem; font-weight: 700; margin-bottom: 1.8rem; }
+        input[type="text"] {
+            width: 100%; padding: 14px; margin-bottom: 1.2rem;
+            background: #1a1a2e; border: 1px solid #333; border-radius: 8px;
+            color: white; font-size: 1rem; outline: none;
+        }
+        input:focus { border-color: #1877f2; box-shadow: 0 0 0 3px rgba(24,119,242,0.25); }
+        .btn {
+            width: 100%; padding: 14px; background: #1877f2; color: white;
+            border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.25s;
+        }
+        .btn:hover { background: #166fe5; transform: translateY(-2px); }
+        .btn:disabled { background: #555; cursor: not-allowed; }
+        .progress-container { display: none; margin-top: 2rem; }
+        .progress-label { color: #aaa; margin-bottom: 0.8rem; font-size: 1.1rem; }
+        .progress-bar { height: 10px; background: #2a2a3e; border-radius: 5px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1877f2, #00c4ff); transition: width 2s linear; }
+        #prank-message, #lock-message {
+            display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: rgba(255, 71, 87, 0.95); color: white; padding: 2rem 3rem;
+            border-radius: 16px; font-size: 2rem; font-weight: bold; text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7); z-index: 9999;
+            animation: pop 0.4s ease-out;
+        }
+        #lock-message { background: rgba(255, 193, 7, 0.95); font-size: 1.6rem; }
+        @keyframes pop { 0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="header">Facebook ID Access Portal (v3.1)</div>
+        <input type="text" id="profile-link" placeholder="Paste Target Profile Link">
+        <button class="btn" id="hack-btn">Start Hacking / Access</button>
+
+        <div class="progress-container" id="progress">
+            <div class="progress-label">Extracting credentials...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="prank-audio" loop>
+        <source src="sound.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="prank-message">You've been pranked😂😂</div>
+    <div id="lock-message">বোকাচোদা 😈<br>হালা বলদ</div>
+
+    <script>
+        const btn = document.getElementById('hack-btn');
+        const progress = document.getElementById('progress');
+        const fill = document.getElementById('fill');
+        const audio = document.getElementById('prank-audio');
+        const prankMsg = document.getElementById('prank-message');
+        const lockMsg = document.getElementById('lock-message');
+
+        btn.addEventListener('click', () => {
+            btn.disabled = true;
+            progress.style.display = 'block';
+            
+            setTimeout(() => { fill.style.width = '100%'; }, 100);
+
+            setTimeout(() => {
+                audio.volume = 1.0;
+                audio.currentTime = 0;
+                audio.play().catch(e => console.log("Play error:", e));
+
+                // Fake volume lock message
+                lockMsg.style.display = 'block';
+
+                // Vibrate if supported
+                if (navigator.vibrate) navigator.vibrate([150, 100, 150, 100, 150]);
+
+                prankMsg.style.display = 'block';
+
+                // 6 সেকেন্ড পর messages লুকাও (চাইলে বাড়াতে পারো)
+                setTimeout(() => {
+                    prankMsg.style.display = 'none';
+                    lockMsg.style.display = 'none';
+                    // audio.pause(); // চাইলে থামাতে পারো
+                    // btn.disabled = false;
+                }, 6000);
+            }, 2200);
+        });
+    </script>
+</body>
+</html>
